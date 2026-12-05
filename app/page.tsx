@@ -285,7 +285,7 @@ export default function Home() {
     };
   }, []);
 
-  // Cargar todos los datos guardados
+  // Cargar todos los datos guardados desde el navegador
   useEffect(() => {
     try {
       const savedTransactions = localStorage.getItem("personal-hub-transactions");

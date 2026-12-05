@@ -885,8 +885,7 @@ export default function Home() {
   const financeTabs = ["Resumen", "Movimientos", "Presupuestos", "Ahorros"];
 
 
-  return (
-    <main className="min-h-screen bg-[#101629] text-white md:flex">
+  return <main className="min-h-screen bg-[#101629] text-white md:flex">
       <aside className="w-full border-b border-slate-800 bg-[#141e35] p-5 md:min-h-screen md:w-64 md:border-b-0 md:border-r">
         <div className="mb-10">
           <h1 className="text-2xl font-bold tracking-wide">
@@ -1498,8 +1497,7 @@ export default function Home() {
           Personal Hub · Your life. Your goals. Your control.
         </footer>
       </section>
-    </main>
-  );
+    </main>;
 }
 
 

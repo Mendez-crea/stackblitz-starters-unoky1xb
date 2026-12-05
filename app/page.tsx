@@ -252,7 +252,40 @@ export default function Home() {
   const [taskSearch, setTaskSearch] = useState("");
 
 
-  useEffect(() => {\n    let cancelled=false;\n    const loadF1=async()=>{setF1LiveLoading(true);setF1LiveError("");try{const base="https://api.jolpi.ca/ergast/f1";const [calendar,drivers,teams]=await Promise.all([fetch(`${base}/current/races/?limit=100`),fetch(`${base}/current/driverstandings/?limit=100`),fetch(`${base}/current/constructorstandings/?limit=100`)]);if(!calendar.ok||!drivers.ok||!teams.ok)throw new Error("La fuente de datos de F1 no respondió.");const [c,d,t]=await Promise.all([calendar.json(),drivers.json(),teams.json()]);if(cancelled)return;setF1LiveCalendar(c?.MRData?.RaceTable?.Races||[]);setF1DriverStandings(d?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings||[]);setF1ConstructorStandings(t?.MRData?.StandingsTable?.StandingsLists?.[0]?.ConstructorStandings||[]);setF1LastUpdated(new Date().toLocaleString("es-CO"));}catch(e){if(!cancelled)setF1LiveError("No pudimos conectar con la fuente de resultados. Intenta actualizar más tarde.");}finally{if(!cancelled)setF1LiveLoading(false);}};loadF1();const interval=window.setInterval(loadF1,30*60*1000);return()=>{cancelled=true;window.clearInterval(interval);};},[]);\n\n  // Cargar todos los datos guardados
+  useEffect(() => {
+    let cancelled = false;
+    const loadF1 = async () => {
+      setF1LiveLoading(true);
+      setF1LiveError("");
+      try {
+        const base = "https://api.jolpi.ca/ergast/f1";
+        const [calendar, drivers, teams] = await Promise.all([
+          fetch(`${base}/current/races/?limit=100`),
+          fetch(`${base}/current/driverstandings/?limit=100`),
+          fetch(`${base}/current/constructorstandings/?limit=100`),
+        ]);
+        if (!calendar.ok || !drivers.ok || !teams.ok) throw new Error("F1 data unavailable");
+        const [c, d, t] = await Promise.all([calendar.json(), drivers.json(), teams.json()]);
+        if (cancelled) return;
+        setF1LiveCalendar(c?.MRData?.RaceTable?.Races || []);
+        setF1DriverStandings(d?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings || []);
+        setF1ConstructorStandings(t?.MRData?.StandingsTable?.StandingsLists?.[0]?.ConstructorStandings || []);
+        setF1LastUpdated(new Date().toLocaleString("es-CO"));
+      } catch {
+        if (!cancelled) setF1LiveError("No pudimos conectar con la fuente de resultados. Intenta actualizar más tarde.");
+      } finally {
+        if (!cancelled) setF1LiveLoading(false);
+      }
+    };
+    loadF1();
+    const interval = window.setInterval(loadF1, 30 * 60 * 1000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, []);
+
+  // Cargar todos los datos guardados
   useEffect(() => {
     try {
       const savedTransactions = localStorage.getItem("personal-hub-transactions");

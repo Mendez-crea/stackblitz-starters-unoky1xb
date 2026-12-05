@@ -268,6 +268,8 @@ export default function Home() {
       const savedMoodDate = localStorage.getItem("personal-hub-daily-mood-date");
       const savedFavoriteSongs = localStorage.getItem("personal-hub-bad-bunny-favorites");
       const savedF1Results = localStorage.getItem("personal-hub-f1-results");
+      const savedF1Weekend = localStorage.getItem("personal-hub-f1-weekend");
+      if(savedF1Weekend){const data=JSON.parse(savedF1Weekend);if(data){setF1RaceName(data.name||"");setF1RaceDate(data.date||today());setF1RaceCircuit(data.circuit||"");setF1RaceStatus(data.status||"Pendiente");}}
       const savedSpaceNote = localStorage.getItem("personal-hub-space-note");
       const savedSpaceNickname = localStorage.getItem("personal-hub-space-nickname");
       const savedBadBunnyHistory = localStorage.getItem("personal-hub-bad-bunny-history");
@@ -389,13 +391,14 @@ export default function Home() {
       localStorage.setItem("personal-hub-daily-mood-date", today());
       localStorage.setItem("personal-hub-bad-bunny-favorites", JSON.stringify(favoriteSongs));
       localStorage.setItem("personal-hub-f1-results", JSON.stringify(f1Results));
+      localStorage.setItem("personal-hub-f1-weekend", JSON.stringify({name:f1RaceName,date:f1RaceDate,circuit:f1RaceCircuit,status:f1RaceStatus}));
       localStorage.setItem("personal-hub-space-note", spaceNote);
       localStorage.setItem("personal-hub-space-nickname", spaceNickname);
       localStorage.setItem("personal-hub-bad-bunny-history", JSON.stringify(badBunnyHistory));
     } catch {
       console.error("No se pudieron guardar los datos.");
     }
-  }, [transactions, budgets, goals, tasks, calendarEvents, habits, quickNotes, subjects, attendance, studyCards, competencies, studyProjects, classSchedule, studyStage, personalGoals, workouts, flightEntries, favoriteSongs, dailyMood, f1Results, spaceNote, spaceNickname, badBunnyHistory, loaded]);
+  }, [transactions, budgets, goals, tasks, calendarEvents, habits, quickNotes, subjects, attendance, studyCards, competencies, studyProjects, classSchedule, studyStage, personalGoals, workouts, flightEntries, favoriteSongs, dailyMood, f1Results, f1RaceName, f1RaceDate, f1RaceCircuit, f1RaceStatus, spaceNote, spaceNickname, badBunnyHistory, loaded]);
 
 
   useEffect(() => {
@@ -451,6 +454,7 @@ export default function Home() {
   const daySeed=today().replace(/-/g,"").split("").reduce((sum,digit)=>sum+Number(digit),0);
   const dailySongs=Array.from({length:5},(_,index)=>badBunnySongs[(daySeed*3+index*7)%badBunnySongs.length]);
   const dailyHistory=badBunnyHistory.some(item=>item.date===today())?badBunnyHistory:[{date:today(),songs:dailySongs.map(song=>song.title)},...badBunnyHistory].slice(0,30);
+  useEffect(()=>{if(loaded&&!badBunnyHistory.some(item=>item.date===today()))setBadBunnyHistory(dailyHistory);},[loaded,badBunnyHistory,dailyHistory]);
   const moodRecommendations=badBunnySongs.filter(song=>song.mood===dailyMood).slice(0,5);
   const badBunnyAlbums=[{name:"X 100PRE",year:"2018",tone:"El inicio"},{name:"YHLQMDLG",year:"2020",tone:"Reggaetón y energía"},{name:"LAS QUE NO IBAN A SALIR",year:"2020",tone:"Lados inesperados"},{name:"EL ÚLTIMO TOUR DEL MUNDO",year:"2020",tone:"Sonido experimental"},{name:"Un Verano Sin Ti",year:"2022",tone:"Verano y nostalgia"},{name:"nadie sabe lo que va a pasar mañana",year:"2023",tone:"Trap y actitud"},{name:"DeBÍ TiRAR MáS FOToS",year:"2025",tone:"Raíces y Puerto Rico"},{name:"OASIS",year:"2019",tone:"Colaboración"}];
   const hourNow=new Date().getHours(); const greeting=hourNow<12?"¡Buenos días!":hourNow<19?"¡Buenas tardes!":"¡Buenas noches!";

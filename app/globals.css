@@ -1,27 +1,12 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
+:root { color-scheme: dark; --midnight-aurora: #101629; --aurora-blue: #236BCE; --aurora-turquoise: #36D6CE; --aurora-violet: #9B79F5; }
+html { min-height: 100%; background: var(--midnight-aurora); }
+body { min-height: 100vh; color: #f8fafc; background: radial-gradient(ellipse at 12% 0%, rgba(35,107,206,.13), transparent 34rem), radial-gradient(ellipse at 92% 12%, rgba(155,121,245,.10), transparent 30rem), var(--midnight-aurora); }
+::selection { color: #101629; background: var(--aurora-turquoise); }
+* { scrollbar-color: #344565 #101629; scrollbar-width: thin; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+input, select, textarea { color-scheme: dark; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--aurora-turquoise); outline-offset: 2px; }
+button, a { transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .18s ease; }
